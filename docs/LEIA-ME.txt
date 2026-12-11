@@ -1,0 +1,23 @@
+﻿LEITOR DE CARTÃO DE CIDADÃO (LerCC)
+
+1. Instale a aplicação Autenticação.gov (obrigatório, versão 3.12 ou superior):
+   https://www.autenticacao.gov.pt/web/guest/cc-aplicacao
+
+2. Extraia esta pasta para um sítio fixo, por exemplo C:\LerCC.
+   Não abra o programa de dentro do zip e não o coloque em "Programas".
+
+3. Abra o LerCC.exe uma vez.
+   Se aparecer o aviso azul do Windows, clique em "Mais informações"
+   e depois em "Executar mesmo assim".
+
+4. Pronto. Aparece um ícone junto ao relógio e o programa passa a
+   arrancar sozinho sempre que o computador liga.
+   Basta inserir o cartão no leitor.
+
+As leituras ficam na pasta Leituras_CC, dentro da pasta do programa.
+Clique com o botão direito no ícone junto ao relógio para abrir a pasta
+das leituras, mudar a configuração, desligar o arranque com o Windows
+ou sair.
+
+Para escolher o formato (txt, json ou csv), os campos guardados e a
+pasta das leituras, edite o ficheiro config.json.

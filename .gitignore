@@ -1,0 +1,18 @@
+# Compilação
+bin/
+obj/
+publicar/
+*.user
+*.suo
+.vs/
+
+# Dados pessoais: nunca enviar leituras de cartões para o repositório
+Leituras_CC/
+leituras*.csv
+leitura_*.txt
+leitura_*.json
+leitura_*.png
+
+# Configuração local e logótipo próprio
+config.json
+logo.png

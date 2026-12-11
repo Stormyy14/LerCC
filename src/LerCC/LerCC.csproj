@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <RootNamespace>LerCC</RootNamespace>
+    <AssemblyName>LerCC</AssemblyName>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Version>1.0.0</Version>
+    <Product>Leitor de Cartão de Cidadão</Product>
+    <Description>Lê automaticamente o Cartão de Cidadão português e guarda os dados em TXT, JSON ou CSV.</Description>
+    <PteidSdkDir Condition="'$(PteidSdkDir)' == ''">$(ProgramW6432)\Portugal Identity Card\sdk\dotnet</PteidSdkDir>
+    <PteidSdkDir Condition="!Exists('$(PteidSdkDir)')">$(ProgramFiles)\Portugal Identity Card\sdk\dotnet</PteidSdkDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="pteidlib_dotnet8+">
+      <HintPath>$(PteidSdkDir)\pteidlib_dotnet8+.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Assets\app.ico" LogicalName="LerCC.app.ico" />
+  </ItemGroup>
+
+  <Target Name="VerificarSdkPteid" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(PteidSdkDir)\pteidlib_dotnet8+.dll')"
+           Text="Não encontrei o SDK do Cartão de Cidadão em '$(PteidSdkDir)'. Instale a aplicação Autenticação.gov (3.12.0 ou superior) ou indique a pasta com /p:PteidSdkDir=..." />
+  </Target>
+
+</Project>
