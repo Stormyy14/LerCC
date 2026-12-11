@@ -14,5 +14,5 @@ leitura_*.json
 leitura_*.png
 
 # Configuração local e logótipo próprio
-config.json
-logo.png
+/config.json
+/logo.png
